@@ -174,3 +174,6 @@ class K2425(ScpiInstrument):
         meta = {"xinc": xinc, "xzero": xzero}
 
         return df, meta
+
+class SMC100A(ScpiInstrument):
+    """RF signal generator from R&S."""

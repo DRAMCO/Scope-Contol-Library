@@ -48,6 +48,8 @@ def save_csv(df: pd.DataFrame, meta: Dict[str, Any], filename: str) -> None:
         # Build metadata key-value pairs
         meta_pairs = []
         for key, value in meta_save.items():
+            if isinstance(value, np.generic):
+                value = value.item()
             # Use repr() to handle complex types like lists, dicts, etc.
             value_str = repr(value)
             meta_pairs.append(f"{key};{value_str}")
@@ -162,7 +164,7 @@ def fix_logic_file(filename: str):
         base_filename = filename.rsplit(".", maxsplit=1)[0]
     else:
         base_filename = filename
-    
+
     # Read the CSV file
     df = pd.read_csv(f"{base_filename}.csv")
     dfc = df.copy()
